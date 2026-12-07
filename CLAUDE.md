@@ -10,7 +10,8 @@ elections, freeze the forecast before Election Day, score it afterwards. Sister 
 | Repo | `elmandalorian-thx/Midterms2026ML` (`main`) |
 | Hosting | GitHub Pages via `.github/workflows/pages.yml` |
 | URL | House guide `https://elmandalorian-thx.github.io/Midterms2026ML/` · Senate guide `/senate/` · Live tracker `/live/`; Vite `base` is `/Midterms2026ML/` |
-| Default branch | `main` (deploys on push; manual run refreshes 2026 results once. The 10-min schedule ended when the count was closed: `COUNT_CLOSED` in `ml/build.py` freezes the scorecards and puts the live tracker in final mode) |
+| Default branch | `main` (deploys on push, which only rebuilds the site; it does not refetch results). The 10-min schedule ended when the count was closed: `COUNT_CLOSED` in `ml/build.py` freezes the scorecards and puts the live tracker in final mode. Don't run `pages.yml` by hand or re-enable refreshes unless Juan asks: a manual run fetches post-close results while the tracker says the exercise closed at 2:41 pm ET on 2026-11-04. The server-side trigger is paused (commented out, not deleted) |
+| Rescoring | Only on request, after the full count: move `COUNT_CLOSED` first, then `ml/fetch_data.py --only 2026`, `ml/build.py`, `ml/build_senate.py`, then the web build |
 | Env vars | optional `FIFTYPLUSONE_API_KEY` (fetch only) |
 
 ## Tech stack
